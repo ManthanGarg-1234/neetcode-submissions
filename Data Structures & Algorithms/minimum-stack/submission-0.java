@@ -1,31 +1,34 @@
+class Pair {
+    int val1;
+    int val2;
+    Pair(int val1, int val2) {
+        this.val1 = val1;
+        this.val2 = val2;
+    }
+}
 class MinStack {
-    Stack<Integer>st=new Stack<>();
-    int min;
-
+    Stack<Pair> st;
     public MinStack() {
-        min=Integer.MAX_VALUE;
+        st = new Stack<>();
     }
-    
+
     public void push(int val) {
-        if(val<=min){
-            st.push(min);
-            min=val;
+        if (st.isEmpty()) {
+            st.push(new Pair(val, val));
+        } else {
+            st.push(new Pair(val, Math.min(val, st.peek().val2)));
         }
-        st.push(val);
     }
-    
+
     public void pop() {
-        int removed=st.pop();
-        if(removed==min){
-            min=st.pop();
-        }
+        st.pop();
     }
-    
+
     public int top() {
-        return st.peek();
+        return st.peek().val1;
     }
-    
+
     public int getMin() {
-        return min;
+        return st.peek().val2;
     }
 }
